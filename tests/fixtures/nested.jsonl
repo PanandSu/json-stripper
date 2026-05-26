@@ -1,0 +1,2 @@
+{"user": {"profile": {"firstName": "Bob", "lastName": "Smith"}, "preferences": {"theme": "dark", "notifications": true}}}
+{"user": {"profile": {"firstName": "Alice", "lastName": "Jones"}, "preferences": {"theme": "light", "notifications": false}}}

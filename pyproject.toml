@@ -1,0 +1,18 @@
+[project]
+name = "json-stripper"
+version = "v10"
+description = "Parse a JSON file into a jq-keys-style key tree (keep keys, remove values)"
+requires-python = ">=3.10"
+
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[project.scripts]
+json-stripper = "json_stripper.cli:main"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

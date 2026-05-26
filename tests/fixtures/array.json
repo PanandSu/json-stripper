@@ -1,0 +1,8 @@
+{
+  "items": [
+    {"id": 1, "label": "foo"},
+    {"id": 2, "label": "bar"}
+  ],
+  "tags": ["a", "b", "c"],
+  "counts": [10, 20, 30]
+}

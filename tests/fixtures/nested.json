@@ -1,0 +1,12 @@
+{
+  "user": {
+    "profile": {
+      "firstName": "Bob",
+      "lastName": "Smith"
+    },
+    "preferences": {
+      "theme": "dark",
+      "notifications": true
+    }
+  }
+}

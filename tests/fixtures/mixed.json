@@ -1,0 +1,18 @@
+{
+  "nullField": null,
+  "booleanField": false,
+  "integerField": 42,
+  "floatField": 3.14,
+  "stringField": "hello",
+  "arrayField": [
+    1,
+    "two",
+    false,
+    null
+  ],
+  "objectField": {
+    "nested": true
+  },
+  "emptyArray": [],
+  "emptyObject": {}
+}
