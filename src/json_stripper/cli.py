@@ -4,7 +4,7 @@ import json
 import argparse
 from json_stripper import strip_json_file
 
-VERSION = "v10"
+VERSION = "v11"
 
 _ANSI_THEMES = {
     "cyan": "96",
@@ -37,20 +37,21 @@ def _should_colorize(args, argv) -> bool:
 def parse_args(argv=None):
     parser = argparse.ArgumentParser(
         prog="json-stripper",
-        description="Parse a JSON/JSONL file into a jq-keys-style key tree (keep keys, remove values).",
+        description="Parse a JSON/JSONL file into a jq-keys-style key tree (keep keys, remove values).\n"
+        "Format is detected by content, not by file extension.",
         epilog="Examples:\n"
         "  json-stripper data.json\n"
         "  json-stripper data.jsonl -o output.txt\n"
         "  json-stripper --version\n"
-        "  json-stripper data.json --color-theme green\n"
-        "  json-stripper data.json --color=always --color-theme=magenta | less -R",
+        "  json-stripper data --color-theme green\n"
+        "  json-stripper data.log --color=always --color-theme=magenta | less -R",
         formatter_class=argparse.RawDescriptionHelpFormatter,
     )
     parser.add_argument(
         "input",
         nargs="?",
         type=str,
-        help="Path to input file (.json or .jsonl)",
+        help="Path to input file (JSON or JSONL content, detected automatically)",
     )
     parser.add_argument(
         "-o", "--output",

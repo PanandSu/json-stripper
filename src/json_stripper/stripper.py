@@ -63,29 +63,35 @@ def format_keys(data) -> str:
     return "\n".join(lines)
 
 
+def _parse_content(content: str):
+    stripped = content.strip()
+    if not stripped:
+        raise ValueError("Empty file")
+
+    try:
+        return json.loads(stripped)
+    except json.JSONDecodeError:
+        pass
+
+    for line in stripped.splitlines():
+        line = line.strip()
+        if line:
+            try:
+                return json.loads(line)
+            except json.JSONDecodeError:
+                raise ValueError(
+                    "Unsupported file format. Only JSON and JSONL are supported"
+                )
+
+    raise ValueError("Empty file")
+
+
 def strip_json_file(input_path: str, output_path: str | None = None) -> str:
     path = Path(input_path)
-    suffix = path.suffix.lower()
+    with open(path, "r", encoding="utf-8") as f:
+        content = f.read()
 
-    if suffix not in (".json", ".jsonl"):
-        raise ValueError(
-            f"Unsupported file type '{suffix}'. Only .json and .jsonl are supported"
-        )
-
-    if suffix == ".jsonl":
-        with open(path, "r", encoding="utf-8") as f:
-            data = None
-            for line in f:
-                stripped = line.strip()
-                if stripped:
-                    data = json.loads(stripped)
-                    break
-            if data is None:
-                raise ValueError(f"Empty JSONL file: {input_path}")
-    else:
-        with open(path, "r", encoding="utf-8") as f:
-            data = json.load(f)
-
+    data = _parse_content(content)
     result = format_keys(data)
 
     if output_path:

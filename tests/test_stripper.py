@@ -390,19 +390,39 @@ def test_json_file_still_works(tmp_path):
     assert result_json == result_jsonl
 
 
-def test_unsupported_extension_raises():
+def test_bad_content_raises(tmp_path):
+    f = tmp_path / "data.csv"
+    f.write_text("not json")
     with pytest.raises(ValueError, match="Unsupported"):
-        strip_json_file("data.csv")
+        strip_json_file(str(f))
 
 
-def test_unsupported_extension_txt_raises():
+def test_bad_content_txt_raises(tmp_path):
+    f = tmp_path / "config.txt"
+    f.write_text("<xml />")
     with pytest.raises(ValueError, match="Unsupported"):
-        strip_json_file("config.txt")
+        strip_json_file(str(f))
 
 
-def test_unsupported_extension_no_ext_raises():
+def test_bad_content_no_ext_raises(tmp_path):
+    f = tmp_path / "README"
+    f.write_text("hello world")
     with pytest.raises(ValueError, match="Unsupported"):
-        strip_json_file("README")
+        strip_json_file(str(f))
+
+
+def test_any_filename_valid_json_works(tmp_path):
+    f = tmp_path / "data.log"
+    f.write_text('{"a": 1}')
+    result = strip_json_file(str(f))
+    assert '"a"' in result
+
+
+def test_any_filename_valid_jsonl_works(tmp_path):
+    f = tmp_path / "output"
+    f.write_text('{"b": 2}\n{"c": 3}')
+    result = strip_json_file(str(f))
+    assert '"b"' in result
 
 
 def test_supported_extensions_ok(tmp_path):

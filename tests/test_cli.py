@@ -228,31 +228,53 @@ def test_color_theme_with_no_color():
 # --- Extension validation tests ---
 
 
-def test_unsupported_extension_csv():
-    result = run("data.csv")
-    assert result.returncode == 1
-    assert "Unsupported" in result.stderr
-    assert ".csv" in result.stderr
-
-
-def test_unsupported_extension_txt():
-    result = run("data.txt")
+def test_bad_content_csv(tmp_path):
+    f = tmp_path / "data.csv"
+    f.write_text("not json at all")
+    result = run(str(f))
     assert result.returncode == 1
     assert "Unsupported" in result.stderr
 
 
-def test_unsupported_extension_no_ext():
-    result = run("data")
+def test_bad_content_txt(tmp_path):
+    f = tmp_path / "data.txt"
+    f.write_text("<xml>bad</xml>")
+    result = run(str(f))
     assert result.returncode == 1
     assert "Unsupported" in result.stderr
 
 
-def test_unsupported_extension_uppercase(tmp_path):
-    f = tmp_path / "data.JSONL"
+def test_bad_content_no_ext(tmp_path):
+    f = tmp_path / "data"
+    f.write_text("foo bar baz")
+    result = run(str(f))
+    assert result.returncode == 1
+    assert "Unsupported" in result.stderr
+
+
+def test_uppercase_jsonl_content(tmp_path):
+    f = tmp_path / "DATA.LOG"
     f.write_text('{"x": 1}')
     result = run(str(f))
     assert result.returncode == 0
     assert '"x"' in result.stdout
+
+
+def test_no_extension_valid_json(tmp_path):
+    f = tmp_path / "config"
+    f.write_text('{"port": 8080, "host": "localhost"}')
+    result = run(str(f))
+    assert result.returncode == 0
+    assert '"port"' in result.stdout
+    assert '"host"' in result.stdout
+
+
+def test_no_extension_jsonl(tmp_path):
+    f = tmp_path / "access"
+    f.write_text('{"method": "GET"}\n{"method": "POST"}')
+    result = run(str(f))
+    assert result.returncode == 0
+    assert '"method"' in result.stdout
 
 
 def test_json_still_works():
